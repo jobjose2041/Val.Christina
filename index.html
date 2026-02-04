@@ -1,0 +1,49 @@
+<script>
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const message = document.getElementById("message");
+
+  yesBtn.addEventListener("click", () => {
+    message.innerHTML = "YAY!!! 💖 Best choice ever 😍🌹";
+    startConfetti();
+    startFlowers();
+  });
+
+  // Gentle runaway effect
+  noBtn.addEventListener("mouseenter", () => {
+    const moveX = (Math.random() * 200) - 100;
+    const moveY = (Math.random() * 120) - 60;
+
+    noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+  });
+
+  noBtn.addEventListener("mouseleave", () => {
+    // Slowly comes back to original spot
+    setTimeout(() => {
+      noBtn.style.transform = "translate(0, 0)";
+    }, 300);
+  });
+
+  function startConfetti() {
+    for (let i = 0; i < 120; i++) {
+      const confetti = document.createElement("div");
+      confetti.className = "confetti";
+      confetti.style.left = Math.random() * 100 + "vw";
+      confetti.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+      confetti.style.animationDuration = Math.random() * 2 + 2 + "s";
+      document.body.appendChild(confetti);
+    }
+  }
+
+  function startFlowers() {
+    const flowers = ["🌸","🌹","🌺","💐","🌷"];
+    for (let i = 0; i < 30; i++) {
+      const flower = document.createElement("div");
+      flower.className = "flower";
+      flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+      flower.style.left = Math.random() * 100 + "vw";
+      flower.style.animationDuration = Math.random() * 3 + 4 + "s";
+      document.body.appendChild(flower);
+    }
+  }
+</script>
