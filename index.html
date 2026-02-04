@@ -1,49 +1,129 @@
-<script>
-  const yesBtn = document.getElementById("yesBtn");
-  const noBtn = document.getElementById("noBtn");
-  const message = document.getElementById("message");
-
-  yesBtn.addEventListener("click", () => {
-    message.innerHTML = "YAY!!! 💖 Best choice ever 😍🌹";
-    startConfetti();
-    startFlowers();
-  });
-
-  // Gentle runaway effect
-  noBtn.addEventListener("mouseenter", () => {
-    const moveX = (Math.random() * 200) - 100;
-    const moveY = (Math.random() * 120) - 60;
-
-    noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
-  });
-
-  noBtn.addEventListener("mouseleave", () => {
-    // Slowly comes back to original spot
-    setTimeout(() => {
-      noBtn.style.transform = "translate(0, 0)";
-    }, 300);
-  });
-
-  function startConfetti() {
-    for (let i = 0; i < 120; i++) {
-      const confetti = document.createElement("div");
-      confetti.className = "confetti";
-      confetti.style.left = Math.random() * 100 + "vw";
-      confetti.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
-      confetti.style.animationDuration = Math.random() * 2 + 2 + "s";
-      document.body.appendChild(confetti);
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Will You Be My Valentine?</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(#ffb6c1, #ffe4e1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Comic Sans MS', cursive;
+      overflow: hidden;
     }
-  }
 
-  function startFlowers() {
-    const flowers = ["🌸","🌹","🌺","💐","🌷"];
-    for (let i = 0; i < 30; i++) {
-      const flower = document.createElement("div");
-      flower.className = "flower";
-      flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
-      flower.style.left = Math.random() * 100 + "vw";
-      flower.style.animationDuration = Math.random() * 3 + 4 + "s";
-      document.body.appendChild(flower);
+    .flowers {
+      position: fixed;
+      inset: 0;
+      background-image: url("https://i.imgur.com/7QFQJQp.png");
+      background-size: 200px;
+      opacity: 0.15;
+      pointer-events: none;
     }
-  }
-</script>
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 30px;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background: #999;
+      color: white;
+      position: absolute;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: red;
+      top: -10px;
+      animation: fall 3s linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="flowers"></div>
+
+  <div class="card">
+    <h1>Will you be my Valentine? 💖</h1>
+    <button id="yes">YES 💕</button>
+  </div>
+
+  <button id="no">NO 😅</button>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+
+    // Move NO button randomly
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    // Warning if NO is clicked
+    noBtn.addEventListener("click", () => {
+      alert("🚨 Wrong choice! You are not allowed to say NO 😜");
+    });
+
+    // Confetti when YES clicked
+    yesBtn.addEventListener("click", () => {
+      alert("YAYYY!!! 💕🌹 Happy Valentine’s Day!");
+
+      for (let i = 0; i < 150; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.background =
+          `hsl(${Math.random() * 360}, 100%, 50%)`;
+        confetti.style.animationDuration =
+          Math.random() * 2 + 2 + "s";
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 4000);
+      }
+    });
+
+    // Initial NO position
+    noBtn.style.left = "60%";
+    noBtn.style.top = "60%";
+  </script>
+
+</body>
+</html>
